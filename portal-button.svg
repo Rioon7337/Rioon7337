@@ -77,39 +77,24 @@
 
   <!-- ===== AMBIENT ANIMATIONS (like footer-wave) ===== -->
   <g clip-path="url(#btnClip)">
-    <!-- Vertical scanning beam (same as footer-wave's scanDown, adapted to 600x90) -->
-    <!-- Beam: wide rect, moves top→bottom, fade in/out at edges -->
-    <rect x="6" y="-30" width="588" height="30" fill="url(#scanbeamBtn)">
+    <!-- Scanning beam: one-directional top→bottom, persis seperti scanDown di footer-wave -->
+    <!-- footer-wave: 0%{opacity:0} 10%{opacity:0.75} 90%{opacity:0.75} 100%{translateY(185),opacity:0} -->
+    <rect x="6" y="-30" width="588" height="30" fill="url(#scanbeamBtn)" pointer-events="none">
+      <!-- y: satu arah atas→bawah, ease-in-out, lalu langsung reset -->
       <animate attributeName="y"
-        values="-30;95;-30"
+        from="-30" to="95"
         dur="5.2s"
         calcMode="spline"
-        keyTimes="0;0.5;1"
-        keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
+        keyTimes="0;1"
+        keySplines="0.42 0 0.58 1"
         repeatCount="indefinite"/>
+      <!-- opacity: fade in 10%, stabil 0.75, fade out 10% terakhir -->
       <animate attributeName="opacity"
-        values="0;0.85;0"
-        dur="5.2s"
+        values="0;0.75;0.75;0"
+        keyTimes="0;0.1;0.9;1"
         calcMode="spline"
-        keyTimes="0;0.5;1"
-        keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-        repeatCount="indefinite"/>
-    </rect>
-    <!-- Bright scanner edge line (cyan, 1px) — moves with beam -->
-    <rect x="6" y="-30" width="588" height="1.5" fill="#00f0ff" filter="url(#glowBtn)" opacity="0.75">
-      <animate attributeName="y"
-        values="-30;95;-30"
+        keySplines="0.42 0 0.58 1;0 0 1 1;0.42 0 0.58 1"
         dur="5.2s"
-        calcMode="spline"
-        keyTimes="0;0.5;1"
-        keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-        repeatCount="indefinite"/>
-      <animate attributeName="opacity"
-        values="0;0.85;0"
-        dur="5.2s"
-        calcMode="spline"
-        keyTimes="0;0.5;1"
-        keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
         repeatCount="indefinite"/>
     </rect>
 
