@@ -39,10 +39,10 @@
       <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- Scanbeam (vertical, like footer-wave's scanDown — but horizontal here) -->
-    <linearGradient id="scanbeamBtn" x1="0" y1="0" x2="1" y2="0">
+    <!-- Scanbeam vertical (like footer-wave's scanDown) -->
+    <linearGradient id="scanbeamBtn" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%"   stop-color="#00f0ff" stop-opacity="0"/>
-      <stop offset="50%"  stop-color="#00f0ff" stop-opacity="0.1"/>
+      <stop offset="50%"  stop-color="#00f0ff" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
     </linearGradient>
 
@@ -77,53 +77,36 @@
 
   <!-- ===== AMBIENT ANIMATIONS (like footer-wave) ===== -->
   <g clip-path="url(#btnClip)">
-    <!-- Horizontal scanning beam (adapted from footer-wave's scanDown) -->
-    <rect x="-2" y="6" width="30" height="78" fill="url(#scanbeamBtn)">
-      <animate attributeName="x"
-        values="-2;572;-2"
-        dur="10s"
+    <!-- Vertical scanning beam (same as footer-wave's scanDown, adapted to 600x90) -->
+    <!-- Beam: wide rect, moves top→bottom, fade in/out at edges -->
+    <rect x="6" y="-30" width="588" height="30" fill="url(#scanbeamBtn)">
+      <animate attributeName="y"
+        values="-30;95;-30"
+        dur="5.2s"
         calcMode="spline"
         keyTimes="0;0.5;1"
         keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
         repeatCount="indefinite"/>
       <animate attributeName="opacity"
-        values="0.5;0.9;0.5"
-        dur="10s"
+        values="0;0.85;0"
+        dur="5.2s"
         calcMode="spline"
         keyTimes="0;0.5;1"
         keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
         repeatCount="indefinite"/>
     </rect>
-
-    <!-- Cyan laser scanner line -->
-    <rect x="12" y="6" width="2" height="78" fill="#00f0ff" filter="url(#glowBtn)">
-      <animate attributeName="x"
-        values="12;585;12"
-        dur="10s"
+    <!-- Bright scanner edge line (cyan, 1px) — moves with beam -->
+    <rect x="6" y="-30" width="588" height="1.5" fill="#00f0ff" filter="url(#glowBtn)" opacity="0.75">
+      <animate attributeName="y"
+        values="-30;95;-30"
+        dur="5.2s"
         calcMode="spline"
         keyTimes="0;0.5;1"
         keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
         repeatCount="indefinite"/>
       <animate attributeName="opacity"
-        values="0.5;0.85;0.5"
-        dur="10s"
-        calcMode="spline"
-        keyTimes="0;0.5;1"
-        keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-        repeatCount="indefinite"/>
-    </rect>
-    <!-- White laser core -->
-    <rect x="12.5" y="6" width="1" height="78" fill="#ffffff">
-      <animate attributeName="x"
-        values="12.5;585.5;12.5"
-        dur="10s"
-        calcMode="spline"
-        keyTimes="0;0.5;1"
-        keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
-        repeatCount="indefinite"/>
-      <animate attributeName="opacity"
-        values="0.6;1;0.6"
-        dur="10s"
+        values="0;0.85;0"
+        dur="5.2s"
         calcMode="spline"
         keyTimes="0;0.5;1"
         keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
